@@ -1,0 +1,2 @@
+stop(cloudTimer);
+delete(cloudTimer);
