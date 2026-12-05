@@ -475,7 +475,7 @@ end
 
 
         
-    elseif player_row == exit_row && player_col == exit_col && ~yKeyCollected_1 && ~yKeyCollected_2 && ~bKeyCollected_1 && ~bKeyCollected_2 && ~rKeyCollected_1 && ~rKeyCollected_2
+    elseif player_row == exit_row && player_col == exit_col && ~(yKeyCollected_1 && yKeyCollected_2 && bKeyCollected_1 && bKeyCollected_2 && rKeyCollected_1 && rKeyCollected_2)
         disp("Collect all the keys first.")
     end
     
