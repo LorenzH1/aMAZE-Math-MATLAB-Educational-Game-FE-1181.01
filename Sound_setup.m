@@ -90,3 +90,23 @@ evil = audioplayer(y, fs);
 [y, fs] = audioread(fullfile("sounds", "dizzy.mp3"));
 y = y * 1;
 dizzy = audioplayer(y, fs);
+
+[y, fs] = audioread(fullfile("sounds", "boss.mp3"));
+y = y * 0.6;
+boss = audioplayer(y, fs);
+boss.StopFcn = @(src, ~) play(src);
+
+[y, fs] = audioread(fullfile("sounds", "fire.mp3"));
+y = y * 3;
+fire = audioplayer(y, fs);
+
+[y, fs] = audioread(fullfile("sounds", "firec.mp3"));
+y = y * 3;
+firec = audioplayer(y, fs);
+
+[y, fs] = audioread(fullfile("sounds", "beam.mp3"));
+startIdx = max(1, round(2 * fs) + 1);
+endIdx   = min(size(y, 1), round(6 * fs));
+y = y(startIdx:endIdx, :) * 3;
+beam = audioplayer(y, fs);
+sfx.beam = beam;

@@ -1,3 +1,34 @@
+% %%%%%%%%%%%%%%%%%%%%
+% Author: Calvin Tang
+% Course: Fundamentals of Engineering 1 - ENGR 1181.1
+% Description: Script that runs when the player collects a key. It rolls
+% one power-up (or two on a 15% bonus roll) using gachaRoll, plays the
+% gacha animation, and then applies the effect of each power-up that was
+% rolled (teleport, torch, X-ray, ghost, ice, grappling hook, blindness,
+% shuffle, key reset, inverted controls). Because it is a script, it uses
+% and changes the variables of the main game directly.
+% Script Call: Apply (called from each key pickup block in SDP_Main.m)
+% Variables Used (must already exist):
+%   tries - attempts used on the question just answered.
+%   gameClock, player_row, player_col, background, foreground,
+%   insideMaze, blank_sprite, game_scene, visionRadius, and the sound
+%   players (portal, torch, xray, ghost, Freeze, blind, shuffle).
+% Variables Changed:
+%   player_row, player_col, foreground, visionRadius, tile, hookCharges,
+%   and the effect flags and end times (xrayActive, ghostActive,
+%   iceActive, blindActive, invertActive, and their EndTime variables).
+%   Also the key positions and collected flags (Shuffle and Key Reset).
+% Functions and Scripts Called:
+%   gachaRoll, gachaAnimation, powerup_shuffle, powerup_resetkeys
+% Text and Figure Displays:
+%   - A luck message based on tries, "BONUS REWARD!" on a bonus roll, and
+%   a name and description line for each power-up.
+%   - The gacha animation (flashing icons) on the game scene.
+% Contributors: Lorenz Henry - Wrote the key pickup blocks and the
+% question functions that call this script.
+% %%%%%%%%%%%%%%%%%%%%
+
+
 if tries == 1
     disp("First try! Your luck is boosted.")
 elseif tries >= 3
@@ -6,7 +37,7 @@ else
     disp("Second try. Neutral luck.")
 end
 
-bonusChance = 1;                          
+bonusChance = 0.01;                          
 numRewards = 1 + (rand < bonusChance);       
 usedNames = strings(0);
 
@@ -81,6 +112,7 @@ if pu.name == "blindness"
     visionRadius = visionRadius -10;
     blindEndTime = toc(gameClock) + 5;
 end
+
 if pu.name == "Shuffle"
     play(shuffle)
     disp("Bad luck shuffle")

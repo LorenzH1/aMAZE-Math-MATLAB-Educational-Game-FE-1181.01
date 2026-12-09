@@ -1,15 +1,14 @@
 
 disp("Welcome to aMAZE Math - Created by Lorenz H. & Calvin T.");
-disp("The goal of our game is to navigate the player through this maze to collect keys which will unlock the exit (stairs) to complete the game.");
+disp("The goal of our game is to navigate the player through this maze to collect keys which will unlock the exit to complete the game.");
 disp("As you play, try to complete the game in the least amount of time with the best accuracy to show your math and maze problem solving skills!");
 disp("To collect the keys and to exit the maze, an assortment of math problems must be answered correctly in the Command Window when prompted to.");
-disp("When you answer a question correctly, not only do you claim the key, but you will also be rewarded with a random power up that can either help or prolong the amount of time it takes to complete the game (they are also really fun!)");
+disp("After key collection, you will be granted a power up after a short wind up animation. For more information on the power ups check the Command Window after the power up is acquire")
 disp("Information on the power up that you recieve can be found in the Command Window");
 disp("To move the player, use wasd keys on the keyboard.");
 disp("If you need to take a break from playing, press 'p' to bring up the pause screen and the timer will be momentarily paused.");
 disp("When you complete the game and wish to play again, press 'r' to replay the game.")
 disp("Hopefully our game will help you find math aMAZing just as much as we do!");
-
 
 play(titleMusic)
 blank_sprite = 1;
